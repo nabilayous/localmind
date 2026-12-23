@@ -15,7 +15,7 @@ def get_extension(filename:str):
 
 
 def validate_upload(filename:str,content:bytes):
-    extension = get_extension(filename)
+    extension = get_extension(filename).lower()
 
     if extension not in ALLOWED_EXTENSTIONS:
         raise UploadValidationError("Extension is not Supported!")
@@ -26,18 +26,18 @@ def validate_upload(filename:str,content:bytes):
     if len(content) > MAX_FILE_SIZE:
         raise UploadValidationError("File is Larger than 25 MB.")  
 
-    if extension is "pdf" and not content.startswith(b"%PDF"):
+    if extension == "pdf" and not content.startswith(b"%PDF"):
         raise UploadValidationError("Please check again the extention of your file!") 
     
-    if extension is "docx" and not content.startswith(b"PK\x03\x04"): 
+    if extension == "docx" and not content.startswith(b"PK\x03\x04"): 
         raise UploadValidationError("Please check again the extention of your file!") 
 
     if extension in {"txt", "md"}:
         if b"\x00" in content:
-            raise UploadValidationError(filename, "contains null bytes.")
+            raise UploadValidationError( "contains null bytes.")
         try:
             content.decode("utf-8")
         except UnicodeDecodeError as err:
-            raise UploadValidationError(filename, "content is not valid UTF-8.") from err
+            raise UploadValidationError("content is not valid UTF-8.") from err
 
     return extension

@@ -10,3 +10,8 @@ class DocumentMetadata(BaseModel):
     upload_timestamp: datetime
     processing_status: str = "UPLOADED" 
     page_count: int | None = None
+
+class PageText(BaseModel):
+    page_number:int
+    text:str
+    is_empty:bool

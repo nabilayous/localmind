@@ -12,6 +12,6 @@ class DocumentMetadata(BaseModel):
     page_count: int | None = None
 
 class PageText(BaseModel):
-    page_number:int
+    page_number:int | None
     text:str
     is_empty:bool
